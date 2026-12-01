@@ -1,0 +1,87 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>다크 우드 책장 & 방명록 레이아웃</title>
+  <link href="https://fonts.googleapis.com/css2?family=Dongle:wght@400;700&family=Gaegu:wght@400;700&display=swap" rel="stylesheet" />
+  <style>
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
+
+    body {
+      min-height: 100vh;
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      background-color: #ffffff;
+      padding: 24px;
+      font-family: "Gaegu", "Malgun Gothic", sans-serif;
+    }
+
+    /* 가장 바깥 어두운 우드 프레임 (항상 3열 고정) */
+    .outer-frame {
+      width: 720px;
+      min-width: 720px;
+      padding: 44px 30px;
+      display: grid;
+      grid-template-columns: 164px 1fr 164px;
+      gap: 24px;
+      border: 4px solid #7d5638;
+      box-shadow: 0 12px 28px rgba(0, 0, 0, 0.18),
+                  inset 0 0 28px rgba(0, 0, 0, 0.55);
+      background-color: #3d2414;
+      background-image:
+        repeating-linear-gradient(
+          0deg,
+          rgba(255, 255, 255, 0.025) 0px,
+          rgba(255, 255, 255, 0.025) 2px,
+          transparent 2px,
+          transparent 6px,
+          rgba(15, 7, 2, 0.28) 6px,
+          rgba(15, 7, 2, 0.28) 10px
+        ),
+        repeating-linear-gradient(
+          2deg,
+          rgba(24, 12, 5, 0.35) 0px,
+          transparent 16px,
+          rgba(88, 53, 30, 0.22) 32px,
+          rgba(24, 12, 5, 0.35) 48px
+        ),
+        linear-gradient(90deg, #361f11 0%, #4a2c18 50%, #361f11 100%);
+    }
+
+    /* 좌·우 사이드바 패널 */
+    .side-column {
+      background-color: #f6f2e9;
+      padding: 20px 14px;
+      border-radius: 4px;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      gap: 20px;
+      box-shadow: 0 4px 12px rgba(0, 0, 0, 0.35);
+    }
+
+    .side-box {
+      flex: 1;
+      min-height: 160px;
+      padding: 8px;
+      background-color: #f9f8f6;
+      border-radius: 3px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      box-shadow: 0 3px 6px rgba(61, 37, 21, 0.14),
+                  inset 0 1px 0 rgba(255, 255, 255, 0.9);
+      cursor: pointer;
+      transition: transform 0.2s ease, box-shadow 0.2s ease;
+    }
+
+    .side-box:hover {
+      transform: translateY(-3px);
+      box-shadow: 0 6px 14px rgba(61, 37, 21, 0.22);
+    }
