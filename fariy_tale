@@ -1,0 +1,137 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <!-- 브라우저 탭에 표시될 제목 -->
+  <title>우리의 작은 서재 | 미니 홈페이지</title>
+  <!-- 같은 폴더에 있는 style.css와 연결 -->
+  <link rel="stylesheet" href="style.css">
+</head>
+<body class="theme-fairy">
+
+  <div class="container">
+    <!-- 1. 상단 헤더 영역 -->
+    <header class="main-header">
+      <h1>우리의 작은 서재</h1>
+      <p>책장에 꽂힌 책을 클릭하면 그 안에 담긴 이야기가 펼쳐집니다.</p>
+    </header>
+
+    <!-- 2. 책장(Bookshelf) 영역: 책등을 클릭하면 아래 내용이 바뀝니다 -->
+    <main class="library-area">
+      <section class="bookshelf-wrapper" aria-label="책장 선반">
+        <div class="bookshelf">
+          
+          <!-- [책 1] data-book="book1" 속성이 아래 내용 박스와 연결됩니다 -->
+          <button type="button" class="book-spine active" data-book="book1" style="--book-color: #ad68a5;">
+            <span class="book-tag">01</span>
+            <span class="book-spine-title">가벼운 인사</span>
+            <span class="book-spine-author">심순</span>
+          </button>
+
+          <!-- [책 2] -->
+          <button type="button" class="book-spine" data-book="book2" style="--book-color: #171637;">
+            <span class="book-tag">02</span>
+            <span class="book-spine-title">긴긴밤</span>
+            <span class="book-spine-author">루리</span>
+          </button>
+
+          <!-- [책 3] -->
+          <button type="button" class="book-spine" data-book="book3" style="--book-color: #364563;">
+            <span class="book-tag">03</span>
+            <span class="book-spine-title">고래가 보고싶거든</span>
+            <span class="book-spine-author">줄리 폴리아노</span>
+          </button>
+
+          <!-- 팀원이 4명이라면 위 <button> 블록을 복사해서 data-book="book4"로 하나 더 추가하세요! -->
+        </div>
+        <!-- 나무 책장 선반 받침대 -->
+        <div class="shelf-plank"></div>
+      </section>
+
+      <!-- 3. 선택한 책의 상세 내용이 나오는 영역 -->
+      <section class="book-reader" aria-live="polite">
+        
+        <!-- [책 1 내용] 처음 화면에 기본으로 보이도록 active 클래스가 붙어 있습니다 -->
+        <article id="book1" class="book-content active">
+          <!-- 책 표지 이미지: 폴더 내 실제 이미지 파일명(jpg, png 등)으로 수정하세요 -->
+          <img src="fairytale_1.jpg" alt="첫 번째 책 표지" class="book-cover">
+          <div class="book-details">
+            <span class="chapter-label">BOOK 01 · 추천 도서</span>
+            <h2>가벼운 첫 인사</h2>
+            <h3>지은이: 심순 / 소개한 사람: 박시윤</h3>
+            <p class="book-summary">
+                몸이 약해 학교에 빠지는 날이 많은 소희의 발이 어느 아침, 바닥을 떠나 공중으로 오르기 시작합니다. 5년째 곁을 지켜 온 단짝 훈이는 운동화에 진흙을 깔고 가방에 물병을 채우고 아령까지 매달며 소희를 붙들어 두려 애쓰지만, 소희의 몸은 하루가 다르게 가벼워집니다.<p></p>  이 책은 아픔과 이별이라는 무거운 이야기를 '떠오르는 몸'이라는 판타지에 담아냈습니다. 미화도, 과한 슬픔도 없이 담담하게 풀어낸 이 동화는, 낫지 않으리라는 걸 알면서도 끝까지 방법을 찾는 훈이의 마음이 오래도록 가슴에 남습니다. 책장을 덮고 나면 '가벼운 인사'라는 제목이 품은 뜻을 다시 헤아리게 되는, 슬프지만 아름다운 이야기입니다.<p></p>  초등 고학년과 중학생, 아이와 이별과 상실을 이야기하고 싶은 부모님과 선생님, 그리고 아픈 이를 곁에서 지켜본 모든 이에게 조용한 위로로 닿기를 바랍니다. 아이가 이별을 처음 마주한다면 먼저 읽어 보고 함께 이야기 나누길 권합니다.
+            
+            </p>
+            <!-- 필요하면 외부 링크(서점, 영상 등)를 연결하고, 필요 없으면 지워도 됩니다 -->
+            <a href="https://product.kyobobook.co.kr/detail/S000200771518" target="_blank" class="detail-link">책사러 바로가기</a>
+          </div>
+        </article>
+
+        <!-- [책 2 내용] -->
+        <article id="book2" class="book-content">
+          <img src="fairytale_2.jpg" alt="두 번째 책 표지" class="book-cover">
+          <div class="book-details">
+            <span class="chapter-label">BOOK 02</span>
+            <h2>긴긴밤</h2>
+            <h3>지은이: 루리 / 소개한 사람: 박시윤</h3>
+            <p class="book-summary">
+              세상에 홀로 남겨진 마지막 흰바위코뿔소 '노든'과, 버려진 알에서 태어난 이름 없는 어린 펭귄이 푸른 바다를 찾아 나서는 길고도 고요한 여정이 펼쳐집니다. 겉모습도, 살아온 방식도 전혀 다른 두 존재가 서로의 온기에 기대어 수많은 밤을 건너며, 잃어버린 가족의 기억과 살아가야 할 이유를 조용히 배워 나갑니다.
+
+<p></p>이 책은 상실과 연대, 그리고 존재의 의미를 '긴긴밤'이라는 서정적인 시간의 은유 속에 담아냈습니다. 과장된 슬픔도, 억지스러운 교훈도 없이 담담하게 이어지는 이야기는, 곁을 지켜 주는 단 한 사람의 존재가 어떻게 한 생명을 끝까지 걸어가게 하는지 오래도록 가슴에 남는 울림을 전합니다. 책장을 덮고 나면 내가 건너온 밤들과 곁을 지켜 준 얼굴들을 다시 헤아리게 되는, 먹먹하지만 따뜻한 이야기입니다.
+
+<p></p>어린이와 청소년은 물론, 삶의 고단한 밤을 지나고 있는 어른들과 소중한 존재를 떠나보낸 경험이 있는 모든 이에게 조용한 위로로 닿기를 바랍니다. 마음이 지칠 때마다 곁에 두고 천천히 다시 펼쳐 보길 권합니다.
+            </p>
+            <a href="https://product.kyobobook.co.kr/detail/S000000780847" target="_blank" class="detail-link">관련 영상 / 링크 보기</a>
+          </div>
+        </article>
+
+        <!-- [책 3 내용] -->
+        <article id="book3" class="book-content">
+          <img src="fairytale_3.jpg" alt="세 번째 책 표지" class="book-cover">
+          <div class="book-details">
+            <span class="chapter-label">BOOK 03</span>
+            <h2>고래가 보고싶거든</h2>
+            <h3>지은이: 줄리 폴리아노, 번역:김경연  / 소개한 사람: 박시윤</h3>
+            <p class="book-summary">
+              푸른 바다 너머 숨어 있는 거대한 고래를 만나기 위해 한 아이가 창문 곁에 조용히 자리를 잡습니다. 고래 모양을 닮은 구름의 손짓과 붉게 피어난 장미의 향기, 유유히 날아오르는 펠리컨의 날갯짓까지 시선을 끄는 모든 유혹을 흘려보내며 아이는 오직 수평선 끝에서 피어오를 한 줄기 물보라를 온몸으로 기다립니다. 
+             <p></p>이 책은 간절히 바라는 무언가를 마주하는 과정을 '바다를 바라보는 느린 기다림'이라는 서정적인 풍경에 담아냈습니다. 서두름도, 과장된 감동도 없이 담담하게 이어지는 이 그림책은, 아무 일도 일어나지 않는 듯한 고요한 시간을 묵묵히 견디는 아이의 뒷모습이 오래도록 마음에 남습니다. 
+              <P></P>>책을 읽고 감상하고 나면 고래를 본다는 것이 단순한 발견이 아니라 기꺼이 시간을 내어주는 일이라는 사실을 다시 헤아리게 되는, 잔잔하지만 깊은 울림을 주는 이야기입니다. 눈앞의 빠른 성취와 즉각적인 답을 재촉받는 시대를 건너는 어른들, 무언가를 온전히 기다리는 법을 잠시 잊어버린 이들, 그리고 지루함과 고요의 시간을 통과하며 마음의 여백을 찾고 싶은 모든 이에게 다정한 위로로 닿기를 바랍니다. 바쁜 일상에 숨이 가빠질 때면 조용히 펼쳐 보며 자신만의 바다를 마주하길 권합니다.
+            </p>
+            <a href="https://product.kyobobook.co.kr/detail/S000000778897" target="_blank" class="detail-link">책사러 바로가기</a>
+          </div>
+        </article>
+
+      </section>
+    </main>
+
+    <!-- 4. 하단 푸터 -->
+    <footer class="main-footer">
+      <p>오픈소스개발과활용 · 미니 홈페이지 프로젝트</p>
+    </footer>
+  </div>
+
+  <!-- 책 클릭 시 해당 책 내용을 보여주는 간단한 동작 스크립트 -->
+  <script>
+    const books = document.querySelectorAll('.book-spine');
+    const contents = document.querySelectorAll('.book-content');
+
+    books.forEach((book) => {
+      book.addEventListener('click', () => {
+        // 1. 모든 책등과 내용에서 active(활성화) 표시 제거
+        books.forEach((b) => b.classList.remove('active'));
+        contents.forEach((c) => c.classList.remove('active'));
+
+        // 2. 방금 클릭한 책등 강조
+        book.classList.add('active');
+
+        // 3. 클릭한 책의 data-book 값과 같은 id를 가진 내용 표시
+        const targetId = book.getAttribute('data-book');
+        document.getElementById(targetId).classList.add('active');
+      });
+    });
+  </script>
+
+</body>
+</html>
