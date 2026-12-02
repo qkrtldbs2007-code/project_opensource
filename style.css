@@ -8,18 +8,402 @@
   padding: 0;
 }
 
-/* 전체 배경 스타일: 밤의 아늑한 서재 분위기 */
+/* 기본 공통 body 스타일 */
 body {
-  background: linear-gradient(to bottom, #161822, #261e1b);
-  background-attachment: fixed;
+  position: relative;
+  min-height: 100vh;
+  background-color: #161822;
   color: #f5eadc;
   font-family: 'Noto Sans KR', sans-serif;
   font-weight: 300;
   line-height: 1.7;
+  overflow-x: hidden;
+}
+
+/* 서양 고전소설 (<body class="theme-classic">) : 따뜻한 벽난로 불빛 · 마호가니 · 고전 서재 */
+body.theme-classic {
+  background-color: #1c0f0a;
+  background-image:
+    /* 1. 벽난로 아치·장작·불꽃·책장 실루엣 (SVG) */
+    url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 1440 900' preserveAspectRatio='none'%3E%3Cg opacity='0.58'%3E%3C!-- 좌·우 고전 서재 책장 실루엣 --%3E%3Cg fill='%23120805'%3E%3Crect x='24' y='70' width='190' height='760' rx='4'/%3E%3Crect x='1226' y='70' width='190' height='760' rx='4'/%3E%3C/g%3E%3Cg fill='rgba(122,68,36,0.34)'%3E%3Crect x='42' y='110' width='24' height='115' rx='2'/%3E%3Crect x='72' y='125' width='28' height='100' rx='2'/%3E%3Crect x='106' y='105' width='22' height='120' rx='2'/%3E%3Crect x='134' y='130' width='26' height='95' rx='2'/%3E%3Crect x='42' y='285' width='28' height='110' rx='2'/%3E%3Crect x='76' y='275' width='24' height='120' rx='2'/%3E%3Crect x='106' y='295' width='30' height='100' rx='2'/%3E%3Crect x='1246' y='115' width='26' height='110' rx='2'/%3E%3Crect x='1278' y='105' width='24' height='120' rx='2'/%3E%3Crect x='1308' y='128' width='28' height='97' rx='2'/%3E%3Crect x='1342' y='112' width='24' height='113' rx='2'/%3E%3Crect x='1246' y='290' width='28' height='105' rx='2'/%3E%3Crect x='1280' y='280' width='25' height='115' rx='2'/%3E%3C/g%3E%3C!-- 중앙 하단 벽난로 맨틀 & 아치 --%3E%3Cpath d='M430,360 L1010,360 L1010,395 L430,395 Z' fill='%232b160d'/%3E%3Cpath d='M475,395 L965,395 L965,830 L475,830 Z' fill='%23190c07'/%3E%3Cpath d='M545,830 L545,565 Q720,445 895,565 L895,830 Z' fill='%232e140b'/%3E%3C!-- 장작 & 따뜻한 불꽃 --%3E%3Cg fill='%233d1b0e'%3E%3Crect x='635' y='735' width='170' height='22' rx='8' transform='rotate(-7 720 746)'/%3E%3Crect x='635' y='742' width='170' height='22' rx='8' transform='rotate(7 720 753)'/%3E%3C/g%3E%3Cpath d='M720,545 C685,610 660,665 678,735 L762,735 C782,665 755,610 720,545 Z' fill='rgba(255,152,56,0.34)'/%3E%3Cpath d='M720,605 C698,650 688,690 698,735 L742,735 C752,690 742,650 720,605 Z' fill='rgba(255,214,122,0.45)'/%3E%3C/g%3E%3C/svg%3E"),
+    /* 2. 벽난로 불빛이 퍼지는 따뜻한 호박·주황 조명 */
+    radial-gradient(circle at 50% 68%, rgba(255, 148, 58, 0.36) 0%, rgba(196, 78, 32, 0.18) 34%, transparent 62%),
+    radial-gradient(circle at 24% 26%, rgba(214, 132, 68, 0.14), transparent 48%),
+    /* 3. 짙은 마호가니·에스프레소 갈색 그라데이션 */
+    linear-gradient(180deg, #1a0e09 0%, #2e180f 52%, #170b07 100%);
+  background-repeat: no-repeat, no-repeat, no-repeat, no-repeat;
+  background-position: center, center, center, center;
+  background-size: 100% 100%, cover, cover, cover;
+  background-attachment: fixed;
+  color: #f7ead9;
+}
+
+/* 서양 고전소설 포인트 컬러 (따뜻한 촛불·황동 톤) */
+body.theme-classic .main-header h1 {
+  color: #f2b472;
+}
+
+body.theme-classic .book-reader {
+  background-color: rgba(25, 13, 8, 0.9);
+  border: 1px solid rgba(242, 180, 114, 0.28);
+}
+
+body.theme-classic .chapter-label,
+body.theme-classic .detail-link {
+  color: #f2b472;
+  border-color: #f2b472;
+}
+
+body.theme-classic .detail-link:hover {
+  background-color: #f2b472;
+  color: #1c0f0a;
+}
+
+/* 청소년 문학 (<body class="theme-ya">) : 해 질 녘 노을 하늘 & 황혼 능선 */
+body.theme-ya {
+  background-color: #241936;
+  background-image:
+    /* 수평선 너머 겹겹이 번지는 노을 구름 & 산 능선 실루엣 (SVG) */
+    url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 1440 800' preserveAspectRatio='none'%3E%3Cpath d='M0,520 Q240,465 480,505 T960,480 T1440,515 L1440,800 L0,800 Z' fill='rgba(44,24,48,0.45)'/%3E%3Cpath d='M0,585 Q320,535 640,570 T1200,545 L1440,575 L1440,800 L0,800 Z' fill='rgba(26,15,34,0.72)'/%3E%3Cellipse cx='720' cy='390' rx='340' ry='36' fill='rgba(255,188,122,0.14)'/%3E%3Cellipse cx='420' cy='320' rx='220' ry='22' fill='rgba(255,152,120,0.12)'/%3E%3Cellipse cx='1030' cy='345' rx='250' ry='24' fill='rgba(246,166,142,0.12)'/%3E%3C/svg%3E"),
+    /* 지는 태양의 따뜻한 코랄·골드 노을빛 */
+    radial-gradient(circle at 50% 44%, rgba(255, 194, 118, 0.55) 0%, rgba(244, 126, 98, 0.34) 28%, transparent 58%),
+    /* 상단 황혼 남보라 → 중단 코랄·주황 → 하단 짙은 자줏빛 노을 그라데이션 */
+    linear-gradient(180deg, #1d2247 0%, #3b2d5c 28%, #9c4b66 54%, #e37e5a 74%, #5c2848 100%);
+  background-repeat: no-repeat, no-repeat, no-repeat;
+  background-position: center bottom, center, center;
+  background-size: 100% 100%, cover, cover;
+  background-attachment: fixed;
+  color: #fff3e6;
+}
+
+/* 한국문학 (<body class="theme-korean">) : 기와 처마 · 창호지 문살 · 달빛 산수화 */
+body.theme-korean {
+  background-color: #151714;
+  background-image:
+    /* 1. 상단 전통 기와 처마 + 좌우 창호지 격자 문살 + 하단 수묵 산수화 & 보름달 (SVG) */
+    url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 1440 900' preserveAspectRatio='none'%3E%3Cg opacity='0.65'%3E%3C!-- 은은한 보름달 --%3E%3Ccircle cx='1160' cy='185' r='58' fill='rgba(247,235,194,0.22)'/%3E%3Ccircle cx='1160' cy='185' r='42' fill='rgba(252,244,214,0.34)'/%3E%3C!-- 상단 좌·우 한옥 기와 처마 실루엣 --%3E%3Cpath d='M0,0 L460,0 Q310,68 0,92 Z' fill='%230d0f0d'/%3E%3Cpath d='M0,92 Q310,68 460,0' stroke='rgba(196,178,142,0.28)' stroke-width='2.5' fill='none'/%3E%3Cpath d='M1440,0 L980,0 Q1130,68 1440,92 Z' fill='%230d0f0d'/%3E%3Cpath d='M1440,92 Q1130,68 980,0' stroke='rgba(196,178,142,0.28)' stroke-width='2.5' fill='none'/%3E%3C!-- 좌측 세로 전통 문살 장식 --%3E%3Cg stroke='rgba(212,196,164,0.16)' stroke-width='1.5' fill='none'%3E%3Crect x='42' y='130' width='96' height='620'/%3E%3Cline x1='74' y1='130' x2='74' y2='750'/%3E%3Cline x1='106' y1='130' x2='106' y2='750'/%3E%3Cline x1='42' y1='254' x2='138' y2='254'/%3E%3Cline x1='42' y1='378' x2='138' y2='378'/%3E%3Cline x1='42' y1='502' x2='138' y2='502'/%3E%3Cline x1='42' y1='626' x2='138' y2='626'/%3E%3C!-- 우측 세로 전통 문살 장식 --%3E%3Crect x='1302' y='130' width='96' height='620'/%3E%3Cline x1='1334' y1='130' x2='1334' y2='750'/%3E%3Cline x1='1366' y1='130' x2='1366' y2='750'/%3E%3Cline x1='1302' y1='254' x2='1398' y2='254'/%3E%3Cline x1='1302' y1='378' x2='1398' y2='378'/%3E%3Cline x1='1302' y1='502' x2='1398' y2='502'/%3E%3Cline x1='1302' y1='626' x2='1398' y2='626'/%3E%3C/g%3E%3C!-- 하단 겹겹이 번지는 수묵 산수화 능선 --%3E%3Cpath d='M0,690 Q240,610 510,675 T1020,640 T1440,680 L1440,900 L0,900 Z' fill='rgba(26,30,27,0.72)'/%3E%3Cpath d='M0,755 Q360,685 720,745 T1440,715 L1440,900 L0,900 Z' fill='%230c0e0c'/%3E%3C/g%3E%3C/svg%3E"),
+    /* 2. 은은한 한지 질감 느낌의 미세 격자 */
+    repeating-linear-gradient(
+      0deg,
+      rgba(235, 224, 198, 0.025) 0px,
+      rgba(235, 224, 198, 0.025) 1px,
+      transparent 1px,
+      transparent 28px
+    ),
+    /* 3. 달빛 머금은 먹색 & 송엽(소나무) 짙은 녹청 그라데이션 */
+    radial-gradient(circle at 80% 20%, rgba(245, 232, 188, 0.16), transparent 42%),
+    linear-gradient(180deg, #161a18 0%, #232924 52%, #131513 100%);
+  background-repeat: no-repeat, repeat, no-repeat, no-repeat;
+  background-position: center, center, center, center;
+  background-size: 100% 100%, auto, cover, cover;
+  background-attachment: fixed;
+  color: #f3ead8;
+}
+
+/* 한국문학 페이지 포인트 컬러 (따뜻한 유기자기·한지 금빛 톤) */
+body.theme-korean .main-header h1 {
+  color: #e6c78a;
+}
+
+body.theme-korean .book-reader {
+  background-color: rgba(20, 23, 20, 0.9);
+  border: 1px solid rgba(230, 199, 138, 0.28);
+}
+
+body.theme-korean .chapter-label,
+body.theme-korean .detail-link {
+  color: #e6c78a;
+  border-color: #e6c78a;
+}
+
+body.theme-korean .detail-link:hover {
+  background-color: #e6c78a;
+  color: #181a17;
+}
+
+
+/* 동화 (<body class="theme-fairy">) : 동화 속 은하수 · 별자리 · 반짝이는 별빛 */
+body.theme-fairy {
+  background-color: #161b33;
+  background-image:
+    /* 1. 동화 속 별자리 선 & 별빛 포인트 (SVG) */
+    url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 1440 900' preserveAspectRatio='none'%3E%3Cg stroke='rgba(255,232,196,0.48)' stroke-width='1.3' fill='none' stroke-linecap='round' stroke-linejoin='round'%3E%3C!-- 상단 왼쪽 고래·물결 느낌의 별자리 --%3E%3Cpolyline points='150,210 235,155 335,175 420,130 495,180 410,235 315,245 225,255 150,210'/%3E%3Cline x1='225' y1='255' x2='175' y2='305'/%3E%3C!-- 상단 오른쪽 왕관·별자리 --%3E%3Cpolyline points='960,145 1035,215 1125,135 1215,210 1295,140'/%3E%3Cline x1='1035' y1='215' x2='1215' y2='210'/%3E%3C!-- 중앙 아래쪽 여우·별자리 --%3E%3Cpolyline points='640,560 725,505 820,535 885,610 795,650 705,625 640,560'/%3E%3C/g%3E%3Cg fill='%23fff6d6'%3E%3Ccircle cx='150' cy='210' r='3'/%3E%3Ccircle cx='235' cy='155' r='3.6'/%3E%3Ccircle cx='335' cy='175' r='2.8'/%3E%3Ccircle cx='420' cy='130' r='3.4'/%3E%3Ccircle cx='495' cy='180' r='2.8'/%3E%3Ccircle cx='410' cy='235' r='2.6'/%3E%3Ccircle cx='315' cy='245' r='3.2'/%3E%3Ccircle cx='225' cy='255' r='3'/%3E%3Ccircle cx='175' cy='305' r='2.5'/%3E%3Ccircle cx='960' cy='145' r='3'/%3E%3Ccircle cx='1035' cy='215' r='3.5'/%3E%3Ccircle cx='1125' cy='135' r='3.8'/%3E%3Ccircle cx='1215' cy='210' r='3.4'/%3E%3Ccircle cx='1295' cy='140' r='3'/%3E%3Ccircle cx='640' cy='560' r='2.8'/%3E%3Ccircle cx='725' cy='505' r='3.5'/%3E%3Ccircle cx='820' cy='535' r='3'/%3E%3Ccircle cx='885' cy='610' r='2.8'/%3E%3Ccircle cx='795' cy='650' r='3.2'/%3E%3Ccircle cx='705' cy='625' r='2.6'/%3E%3C/g%3E%3C/svg%3E"),
+    /* 2. 사선으로 흐르는 은은한 은하수 띠 */
+    linear-gradient(125deg, transparent 26%, rgba(214, 194, 255, 0.16) 40%, rgba(255, 214, 186, 0.18) 50%, rgba(166, 204, 255, 0.14) 60%, transparent 74%),
+    /* 3. 포근한 동화 밤하늘 그라데이션 */
+    radial-gradient(circle at 24% 20%, rgba(255, 214, 174, 0.20), transparent 45%),
+    radial-gradient(circle at 78% 24%, rgba(182, 168, 255, 0.22), transparent 48%),
+    linear-gradient(180deg, #151b36 0%, #2b3461 48%, #4d3e6e 82%, #2c2445 100%);
+  background-repeat: no-repeat, no-repeat, no-repeat, no-repeat, no-repeat;
+  background-position: center, center, center, center, center;
+  background-size: 100% 100%, cover, cover, cover, cover;
+  background-attachment: fixed;
+  color: #fff6ea;
+}
+
+/* 동화 페이지 반짝이는 별빛 레이어 */
+body.theme-fairy::before {
+  content: "";
+  position: fixed;
+  inset: 0;
+  pointer-events: none;
+  z-index: 0;
+  background-image:
+    radial-gradient(1.5px 1.5px at 8% 12%, rgba(255, 250, 224, 0.95), transparent),
+    radial-gradient(2px 2px at 18% 34%, rgba(255, 226, 172, 0.9), transparent),
+    radial-gradient(1.2px 1.2px at 28% 14%, rgba(226, 236, 255, 0.85), transparent),
+    radial-gradient(1.8px 1.8px at 39% 46%, rgba(255, 245, 210, 0.9), transparent),
+    radial-gradient(1.5px 1.5px at 51% 22%, rgba(242, 222, 255, 0.9), transparent),
+    radial-gradient(2px 2px at 63% 38%, rgba(255, 228, 178, 0.95), transparent),
+    radial-gradient(1.2px 1.2px at 74% 16%, rgba(255, 255, 255, 0.88), transparent),
+    radial-gradient(1.8px 1.8px at 86% 29%, rgba(224, 212, 255, 0.92), transparent),
+    radial-gradient(1.5px 1.5px at 93% 52%, rgba(255, 244, 214, 0.85), transparent),
+    radial-gradient(1.4px 1.4px at 14% 68%, rgba(255, 238, 200, 0.8), transparent),
+    radial-gradient(1.8px 1.8px at 46% 74%, rgba(220, 234, 255, 0.85), transparent),
+    radial-gradient(1.5px 1.5px at 82% 72%, rgba(255, 228, 180, 0.82), transparent);
+  background-size: 260px 260px;
+  background-repeat: repeat;
+  animation: fairyStarTwinkle 4s ease-in-out infinite alternate;
+}
+
+@keyframes fairyStarTwinkle {
+  0% {
+    opacity: 0.62;
+  }
+  50% {
+    opacity: 0.95;
+  }
+  100% {
+    opacity: 1;
+  }
+}
+
+/* 동화 페이지 포인트 컬러 (따뜻한 별빛 살구·골드 톤) */
+body.theme-fairy .main-header h1 {
+  color: #ffd39e;
+}
+
+body.theme-fairy .book-reader {
+  background-color: rgba(24, 26, 48, 0.88);
+  border: 1px solid rgba(255, 211, 158, 0.28);
+}
+
+body.theme-fairy .chapter-label,
+body.theme-fairy .detail-link {
+  color: #ffd39e;
+  border-color: #ffd39e;
+}
+
+body.theme-fairy .detail-link:hover {
+  background-color: #ffd39e;
+  color: #1b1e36;
+}
+/* 동화 페이지 별똥별 모션 레이어 */
+body.theme-fairy::after {
+  content: "";
+  position: fixed;
+  top: 12%;
+  right: 14%;
+  width: 120px;
+  height: 2.5px;
+  pointer-events: none;
+  z-index: 0;
+  opacity: 0;
+  border-radius: 999px;
+  background: linear-gradient(
+    90deg,
+    rgba(255, 248, 220, 0.98) 0%,
+    rgba(255, 214, 165, 0.65) 38%,
+    rgba(255, 214, 165, 0) 100%
+  );
+  box-shadow: 0 0 10px rgba(255, 232, 185, 0.8);
+  transform-origin: left center;
+  animation: shootingStar 5.5s ease-in infinite;
+}
+
+@keyframes shootingStar {
+  0% {
+    opacity: 0;
+    transform: translate(0, 0) rotate(142deg) scaleX(0.4);
+  }
+  6% {
+    opacity: 1;
+    transform: translate(-35px, 28px) rotate(142deg) scaleX(1);
+  }
+  18% {
+    opacity: 0;
+    transform: translate(-260px, 205px) rotate(142deg) scaleX(1.15);
+  }
+  100% {
+    opacity: 0;
+    transform: translate(-260px, 205px) rotate(142deg) scaleX(1.15);
+  }
+}
+
+/* 5. 과학·교양 (<body class="theme-science">) : 보라·남색 은하수 & 별자리 & 산 능선 */
+body.theme-science {
+  background-color: #090c1c;
+  background-image:
+    url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 1200 800'%3E%3Cg stroke='rgba(215,230,255,0.45)' stroke-width='1.1' fill='none'%3E%3Cpolyline points='130,190 215,135 310,165 375,245 280,295 215,135'/%3E%3Cline x1='310' y1='165' x2='435' y2='120'/%3E%3Cpolyline points='760,150 865,115 955,185 905,275 815,245 760,150'/%3E%3Cline x1='865' y1='115' x2='1030' y2='95'/%3E%3Cpolyline points='540,420 625,365 715,405 680,505 585,485 540,420'/%3E%3C/g%3E%3Cg fill='%23fff8e6'%3E%3Ccircle cx='130' cy='190' r='2.3'/%3E%3Ccircle cx='215' cy='135' r='3'/%3E%3Ccircle cx='310' cy='165' r='2.2'/%3E%3Ccircle cx='375' cy='245' r='2.6'/%3E%3Ccircle cx='280' cy='295' r='2'/%3E%3Ccircle cx='435' cy='120' r='2.2'/%3E%3Ccircle cx='760' cy='150' r='2.4'/%3E%3Ccircle cx='865' cy='115' r='3.1'/%3E%3Ccircle cx='955' cy='185' r='2.5'/%3E%3Ccircle cx='905' cy='275' r='2.2'/%3E%3Ccircle cx='815' cy='245' r='2'/%3E%3Ccircle cx='1030' cy='95' r='2.3'/%3E%3Ccircle cx='540' cy='420' r='2.2'/%3E%3Ccircle cx='625' cy='365' r='2.8'/%3E%3Ccircle cx='715' cy='405' r='2.3'/%3E%3Ccircle cx='680' cy='505' r='2.2'/%3E%3Ccircle cx='585' cy='485' r='2'/%3E%3C/g%3E%3C/svg%3E"),
+    url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 1200 180' preserveAspectRatio='none'%3E%3Cpath d='M0,180 L0,115 Q160,72 340,108 T720,96 T1040,78 L1200,102 L1200,180 Z' fill='%2307060d'/%3E%3C/svg%3E"),
+    radial-gradient(ellipse at 65% 22%, rgba(92, 68, 196, 0.42), transparent 52%),
+    radial-gradient(ellipse at 32% 45%, rgba(44, 78, 178, 0.38), transparent 58%),
+    radial-gradient(ellipse at 52% 78%, rgba(132, 66, 178, 0.36), transparent 60%),
+    linear-gradient(180deg, #080b1a 0%, #141a38 42%, #241942 76%, #140f24 100%);
+  background-repeat: no-repeat, no-repeat, no-repeat, no-repeat, no-repeat, no-repeat;
+  background-position: center top, center bottom, center, center, center, center;
+  background-size: 100% 100%, 100% 150px, cover, cover, cover, cover;
+  background-attachment: fixed;
+}
+
+/* 과학·교양 (<body class="theme-science">) : 상단·배경 전체를 채우는 파스텔 실험실 일러스트 */
+body.theme-science {
+  background-color: #ffffff;
+  background-image:
+    /* 화면 전체를 채우는 실험실 일러스트 (좌측 플라스크·알코올램프 / 우측 분자·비커·곰돌이) */
+    url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 1440 900' preserveAspectRatio='xMidYMin slice'%3E%3Cg opacity='0.52'%3E%3Cg stroke='%235a3e2e' stroke-width='2.6' fill='none' stroke-linecap='round' stroke-linejoin='round'%3E%3C!-- 좌측 스탠드 --%3E%3Cline x1='155' y1='45' x2='155' y2='835'/%3E%3Crect x='85' y='825' width='275' height='16' rx='5' fill='%23b5d6c6'/%3E%3Cline x1='155' y1='385' x2='285' y2='385' stroke='%236fa89c' stroke-width='5'/%3E%3C!-- 좌측 상단 둥근 플라스크 --%3E%3Ccircle cx='305' cy='210' r='102' fill='%23eef7f4'/%3E%3Cpath d='M205,228 Q255,206 305,228 T405,228 A102,102 0 0,1 205,228 Z' fill='%23f7e5be' stroke='none'/%3E%3Cpath d='M205,228 Q255,206 305,228 T405,228'/%3E%3Crect x='284' y='80' width='42' height='32' rx='4' fill='%23dceef2'/%3E%3Cpath d='M214,136 L246,162 L228,184 L196,158 Z' fill='%23dceef2'/%3E%3Cpath d='M376,148 L408,122 L424,142 L392,168 Z' fill='%23dceef2'/%3E%3C!-- 상단 중앙 연결관 & 분자 모형 --%3E%3Cpath d='M410,132 L630,98 L880,115'/%3E%3Cline x1='940' y1='96' x2='940' y2='24'/%3E%3Ccircle cx='940' cy='22' r='26' fill='%23f08c8c'/%3E%3Cline x1='978' y1='108' x2='1065' y2='52'/%3E%3Ccircle cx='1080' cy='44' r='24' fill='%23f7d477'/%3E%3Cline x1='986' y1='140' x2='1075' y2='182'/%3E%3Ccircle cx='1090' cy='188' r='23' fill='%23c8b8e8'/%3E%3Cline x1='912' y1='152' x2='842' y2='218'/%3E%3Ccircle cx='828' cy='228' r='22' fill='%23d7ebd2'/%3E%3Cline x1='904' y1='110' x2='820' y2='64'/%3E%3Ccircle cx='804' cy='56' r='25' fill='%23b6dff0'/%3E%3Ccircle cx='944' cy='126' r='54' fill='%23f7b49c'/%3E%3C!-- 좌측 중앙 삼각플라스크 --%3E%3Cpath d='M276,372 L334,372 L334,435 L420,625 Q430,648 402,648 L208,648 Q180,648 190,625 L276,435 Z' fill='%23c7e3b8'/%3E%3C!-- 좌측 하단 알코올 램프 --%3E%3Cpath d='M264,825 C242,778 264,728 305,728 C346,728 368,778 346,825 Z' fill='%239ab86a'/%3E%3Crect x='290' y='700' width='30' height='28' rx='4' fill='%23d8d2c5'/%3E%3Cpath d='M305,650 C286,672 288,694 305,700 C322,694 324,672 305,650 Z' fill='%23f59b42'/%3E%3C!-- 우측 대형 비커 & 곰돌이 --%3E%3Cpath d='M1020,375 L1295,375 L1295,635 Q1295,654 1276,654 L1039,654 Q1020,654 1020,635 Z' fill='%23d7eef7'/%3E%3Cpath d='M1025,512 Q1092,490 1158,512 T1290,512 L1290,634 Q1290,649 1275,649 L1040,649 Q1025,649 1025,634 Z' fill='%23f7d5c6' stroke='none'/%3E%3Cpath d='M1025,512 Q1092,490 1158,512 T1290,512'/%3E%3C!-- 곰돌이 받침 --%3E%3Cpath d='M1075,654 L1075,735 L1058,825 L1120,825 L1132,762 L1182,762 L1194,825 L1256,825 L1239,735 L1239,654' fill='%23fff8ef'/%3E%3Ccircle cx='1096' cy='682' r='15' fill='%23fff8ef'/%3E%3Ccircle cx='1218' cy='682' r='15' fill='%23fff8ef'/%3E%3Cpath d='M1084,750 L1230,750 L1238,825 L1194,825 L1182,772 L1132,772 L1120,825 L1076,825 Z' fill='%237aa8c9'/%3E%3Crect x='1022' y='825' width='275' height='16' rx='5' fill='%23c49a76'/%3E%3C/g%3E%3C!-- 반짝이는 파스텔 별들 --%3E%3Cg fill='%23f7c95c' stroke='none'%3E%3Cpolygon points='75,245 85,268 108,278 85,288 75,311 65,288 42,278 65,268'/%3E%3Cpolygon points='540,260 548,278 566,286 548,294 540,312 532,294 514,286 532,278'/%3E%3Cpolygon points='1360,165 1368,183 1386,191 1368,199 1360,217 1352,199 1334,191 1352,183'/%3E%3Cpolygon points='910,335 917,350 932,357 917,364 910,379 903,364 888,357 903,350'/%3E%3C/g%3E%3C/g%3E%3C/svg%3E"),
+    linear-gradient(180deg, #ffffff 0%, #fffdf8 100%);
+  background-repeat: no-repeat, no-repeat;
+  background-position: center top, center;
+  background-size: 100% auto, cover;
+  background-attachment: fixed;
+  color: #3b2b22;
+}
+
+/* 좌측 삼각플라스크 & 우측 비커 용액에서 올라오는 거품 애니메이션 1 */
+body.theme-science::before {
+  content: "";
+  position: fixed;
+  inset: 0;
+  pointer-events: none;
+  z-index: 0;
+  background-image:
+    radial-gradient(circle at 20% 62%, rgba(255, 255, 255, 0.95) 0 5px, rgba(132, 198, 168, 0.65) 5px 7px, transparent 7.5px),
+    radial-gradient(circle at 23% 68%, rgba(255, 255, 255, 0.9) 0 3.5px, rgba(245, 194, 92, 0.65) 3.5px 5.5px, transparent 6px),
+    radial-gradient(circle at 18% 56%, rgba(255, 255, 255, 0.95) 0 4px, rgba(132, 198, 168, 0.6) 4px 6px, transparent 6.5px),
+    radial-gradient(circle at 79% 63%, rgba(255, 255, 255, 0.95) 0 5.5px, rgba(242, 168, 148, 0.65) 5.5px 7.5px, transparent 8px),
+    radial-gradient(circle at 83% 69%, rgba(255, 255, 255, 0.9) 0 4px, rgba(154, 198, 226, 0.65) 4px 6px, transparent 6.5px),
+    radial-gradient(circle at 76% 57%, rgba(255, 255, 255, 0.95) 0 3.5px, rgba(242, 168, 148, 0.6) 3.5px 5.5px, transparent 6px);
+  background-repeat: no-repeat;
+  animation: riseBubbles 3.8s ease-in infinite;
+}
+
+/* 두 번째 거품 그룹 (시차를 두고 보글보글 올라오는 방울들) */
+body.theme-science::after {
+  content: "";
+  position: fixed;
+  inset: 0;
+  pointer-events: none;
+  z-index: 0;
+  background-image:
+    radial-gradient(circle at 21% 65%, rgba(255, 255, 255, 0.95) 0 3px, rgba(132, 198, 168, 0.65) 3px 5px, transparent 5.5px),
+    radial-gradient(circle at 24% 59%, rgba(255, 255, 255, 0.9) 0 4.5px, rgba(245, 194, 92, 0.65) 4.5px 6.5px, transparent 7px),
+    radial-gradient(circle at 81% 66%, rgba(255, 255, 255, 0.95) 0 3.5px, rgba(242, 168, 148, 0.65) 3.5px 5.5px, transparent 6px),
+    radial-gradient(circle at 78% 60%, rgba(255, 255, 255, 0.95) 0 4.5px, rgba(154, 198, 226, 0.65) 4.5px 6.5px, transparent 7px);
+  background-repeat: no-repeat;
+  animation: riseBubbles 4.8s ease-in 1.6s infinite;
+}
+
+@keyframes riseBubbles {
+  0% {
+    opacity: 0;
+    transform: translateY(35px) scale(0.85);
+  }
+  20% {
+    opacity: 1;
+  }
+  85% {
+    opacity: 0.85;
+  }
+  100% {
+    opacity: 0;
+    transform: translateY(-95px) scale(1.15);
+  }
+}
+
+/* 흰 배경 위 가독성을 위한 텍스트·카드 톤 */
+body.theme-science .main-header h1 {
+  color: #4f7366;
+}
+
+body.theme-science .main-header p {
+  color: #6b5a4e;
+}
+
+body.theme-science .book-reader {
+  background-color: rgba(255, 252, 246, 0.92);
+  border: 1px solid rgba(122, 166, 152, 0.45);
+  color: #3b2b22;
+  box-shadow: 0 10px 28px rgba(90, 62, 46, 0.12);
+}
+
+body.theme-science .book-details h2 {
+  color: #2f221b;
+}
+
+body.theme-science .book-details h3,
+body.theme-science .book-summary {
+  color: #544339;
+}
+
+/* 시집 (<body class="theme-poetry">) : 새벽 안개 숲 · 나무 실루엣 · 서정적인 빛 */
+body.theme-poetry {
+  background-color: #131c1a;
+  background-image:
+    /* 1. 겹겹이 서 있는 숲 나무·나뭇가지·잎사귀 실루엣 (SVG) */
+    url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 1440 900' preserveAspectRatio='none'%3E%3Cg opacity='0.74'%3E%3C!-- 원경의 흐릿한 숲 능선 --%3E%3Cpath d='M0,560 Q260,490 520,545 T1040,510 T1440,550 L1440,900 L0,900 Z' fill='rgba(36,54,48,0.48)'/%3E%3C!-- 좌측 큰 나무 줄기 & 가지·잎사귀 --%3E%3Cg fill='%230d1513'%3E%3Crect x='75' y='180' width='24' height='720'/%3E%3Cpath d='M87,320 L35,240 M87,420 L148,330 M87,510 L28,430' stroke='%230d1513' stroke-width='11' stroke-linecap='round'/%3E%3Cellipse cx='95' cy='140' rx='135' ry='95' fill='rgba(20,34,29,0.75)'/%3E%3Cellipse cx='42' cy='230' rx='95' ry='70' fill='rgba(16,28,24,0.72)'/%3E%3C!-- 좌측 두 번째 나무 --%3E%3Crect x='235' y='290' width='16' height='610'/%3E%3Cellipse cx='243' cy='255' rx='95' ry='68' fill='rgba(24,40,34,0.58)'/%3E%3C!-- 우측 큰 나무 줄기 & 가지·잎사귀 --%3E%3Crect x='1325' y='160' width='26' height='740'/%3E%3Cpath d='M1338,310 L1275,220 M1338,440 L1405,345 M1338,540 L1270,460' stroke='%230d1513' stroke-width='12' stroke-linecap='round'/%3E%3Cellipse cx='1325' cy='125' rx='145' ry='100' fill='rgba(20,34,29,0.76)'/%3E%3Cellipse cx='1385' cy='235' rx='95' ry='72' fill='rgba(16,28,24,0.72)'/%3E%3C!-- 우측 두 번째 나무 --%3E%3Crect x='1175' y='310' width='15' height='590'/%3E%3Cellipse cx='1182' cy='275' rx='90' ry='65' fill='rgba(24,40,34,0.58)'/%3E%3C/g%3E%3C!-- 하단 숲 바닥 덤불 실루엣 --%3E%3Cpath d='M0,780 Q180,715 360,770 T740,745 T1140,765 T1440,735 L1440,900 L0,900 Z' fill='%230a100e'/%3E%3C/g%3E%3C/svg%3E"),
+    /* 2. 나뭇잎 사이로 스며드는 은은한 새벽 여명 빛 */
+    radial-gradient(circle at 52% 24%, rgba(212, 224, 196, 0.17), transparent 46%),
+    radial-gradient(circle at 26% 62%, rgba(92, 134, 116, 0.14), transparent 52%),
+    /* 3. 깊은 숲 녹색 → 새벽 안개 그라데이션 */
+    linear-gradient(180deg, #14211e 0%, #1f332e 52%, #111a17 100%);
+  background-repeat: no-repeat, no-repeat, no-repeat, no-repeat;
+  background-position: center, center, center, center;
+  background-size: 100% 100%, cover, cover, cover;
+  background-attachment: fixed;
+  color: #f3f1e8;
+}
+
+/* 시집 숲 배경 위 가독성을 위한 텍스트·카드 컬러 */
+body.theme-poetry .main-header h1 {
+  color: #dce5be;
+}
+
+body.theme-poetry .main-header p,
+body.theme-poetry .main-footer {
+  color: #c7d1be;
+}
+
+body.theme-poetry .book-reader {
+  background-color: rgba(16, 26, 23, 0.92);
+  border: 1px solid rgba(220, 229, 190, 0.3);
+  color: #f3f1e8;
+}
+
+body.theme-poetry .book-details h2 {
+  color: #faf7ee;
+}
+
+body.theme-poetry .book-details h3,
+body.theme-poetry .book-summary {
+  color: #e4e1d5;
+}
+
+body.theme-poetry .chapter-label,
+body.theme-poetry .detail-link {
+  color: #dce5be;
+  border-color: #dce5be;
+}
+
+body.theme-poetry .detail-link:hover {
+  background-color: #dce5be;
+  color: #131c1a;
 }
 
 /* 전체 레이아웃 컨테이너 */
 .container {
+  position: relative;
+  z-index: 1;
   max-width: 920px;
   min-height: 100vh;
   margin: 0 auto;
@@ -112,7 +496,7 @@ body {
 }
 
 .book-spine-title {
-  writing-mode: vertical-rl; /* 책등 제목을 세로로 표시 */
+  writing-mode: vertical-lr; /* 책등 제목을 세로로 표시 */
   text-orientation: upright;
   font-family: 'Noto Serif KR', serif;
   font-size: 0.95rem;
@@ -247,5 +631,7 @@ body {
   .book-cover {
     width: 160px;
     height: 220px;
+  }
+}
   }
 }
