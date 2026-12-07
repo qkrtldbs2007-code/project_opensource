@@ -1,0 +1,144 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <!-- 브라우저 탭에 표시될 제목 -->
+  <title>우리의 작은 서재 | 미니 홈페이지</title>
+  <!-- 같은 폴더에 있는 style.css와 연결 -->
+  <link rel="stylesheet" href="style.css">
+</head>
+<body class="theme-classic">
+
+  <div class="container">
+    <!-- 1. 상단 헤더 영역 -->
+    <header class="main-header">
+      <h1>우리의 작은 서재</h1>
+      <p>책장에 꽂힌 책을 클릭하면 그 안에 담긴 이야기가 펼쳐집니다.</p>
+    </header>
+
+    <!-- 2. 책장(Bookshelf) 영역: 책등을 클릭하면 아래 내용이 바뀝니다 -->
+    <main class="library-area">
+      <section class="bookshelf-wrapper" aria-label="책장 선반">
+        <div class="bookshelf">
+          
+          <!-- [책 1] data-book="book1" 속성이 아래 내용 박스와 연결됩니다 -->
+          <button type="button" class="book-spine active" data-book="book1" style="--book-color: #7c3f2c;">
+            <span class="book-tag">01</span>
+            <span class="book-spine-title">죄와 벌</span>
+            <span class="book-spine-author">도스토예프스키</span>
+          </button>
+
+          <!-- [책 2] -->
+          <button type="button" class="book-spine" data-book="book2" style="--book-color: #2f5249;">
+            <span class="book-tag">02</span>
+            <span class="book-spine-title">동물농장</span>
+            <span class="book-spine-author">조지 오웰</span>
+          </button>
+
+          <!-- [책 3] -->
+          <button type="button" class="book-spine" data-book="book3" style="--book-color: #364563;">
+            <span class="book-tag">03</span>
+            <span class="book-spine-title">파리 대왕</span>
+            <span class="book-spine-author">윌리엄 골딩</span>
+          </button>
+
+          <!-- 팀원이 4명이라면 위 <button> 블록을 복사해서 data-book="book4"로 하나 더 추가하세요! -->
+        </div>
+        <!-- 나무 책장 선반 받침대 -->
+        <div class="shelf-plank"></div>
+      </section>
+
+      <!-- 3. 선택한 책의 상세 내용이 나오는 영역 -->
+      <section class="book-reader" aria-live="polite">
+        
+        <!-- [책 1 내용] 처음 화면에 기본으로 보이도록 active 클래스가 붙어 있습니다 -->
+        <article id="book1" class="book-content active">
+          <!-- 책 표지 이미지: 폴더 내 실제 이미지 파일명(jpg, png 등)으로 수정하세요 -->
+          <img src="classical_literature_1.jpg" alt="첫 번째 책 표지" class="book-cover">
+          <div class="book-details">
+            <span class="chapter-label">BOOK 01 · 추천 도서</span>
+            <h2>죄와 벌</h2>
+            <h3>도스토예프스키 / 박지은</h3>
+            <p class="book-summary">
+               </p>"나는 그저 이를 죽였을 뿐이야, 아무 쓸모도 없고 더럽고 해롭기만 한 이를."<br>
+            1860년대 후반의 페테르부르크, 지방 소도시 출신의 청년 라스콜리니코프는 형편이 어려워 학업을 중단하고 '관'같은 방에 틀어박혀 자신만의 완벽한 계획을 세운다.<br>
+            어느날 저녁, 그는 머릿속으로 구상한 계획에 따라 전당포 노파를 살해한다.<br>
+            누구의 눈에도 띄지 않은 완벽 범죄였지만, 예심판사는 그의 심리는 꿰뚫으며 압박해 온다.<br>
+            대의를 위해 사람을 죽인다면 그것은 선한 일로 판정될 수 있는가?<br> <br>
+            "나는 사람을 죽인 것이 아니다, 원칙을 죽인 거이다! 그러니까 나는 나폴레옹이 되고 싶었고 그 때문에 사람을 죽였어......(본문중)"
+           <p></p>
+            <a href="https://search.shopping.naver.com/book/catalog/32463522644?cat_id=50005757&frm=PBOKMOD&query=%EC%A3%84%EC%99%80%EB%B2%8C&NaPm=ct%3Dmx4doxg0%7Cci%3D4effff95ffd155c139613d5749d179fa0c1264d5%7Ctr%3Dboknx%7Csn%3D95694%7Chk%3Ddb3f6044f54bd5e6793417ddf31e2f7b5c1f61b4" target="_blank" class="detail-link">책사러 바로가기</a>
+          </div>
+        </article>
+
+        <!-- [책 2 내용] -->
+        <article id="book2" class="book-content">
+          <img src="classical_literature_2.jpg" alt="두 번째 책 표지" class="book-cover">
+          <div class="book-details">
+            <span class="chapter-label">BOOK 02 · 인생 책</span>
+            <h2>동물농장</h2>
+            <h3>조지 오웰 / 박지은</h3>
+            <p class="book-summary">
+                    "모든 동물은 평등하다. 그러나 어떤 동물은 다른 동물들보다 더 평등하다."<br>
+              우화 형식으로 당대의 정치적 현실을 날카롭게 묘파한, 2차 세계 대전이 끝난 1945년에 출간된 소설.<br>
+              조지 오웰은 '동물농장'에서 인간의 속박에서 벗어나 혁명을 이류고 이상 사회를 건설한 동물 공동체가 변질되는 모습을 통해 구소련의 역사를 재현하며 스탈린 독재 체제를 강도 높게 비판한다.<br>
+              작중 여러 등장인물 중 인간 주인인 존즈는 러사아 황제 니콜라스 2세를, 혁명을 호소하는 늙은 메이저는 마르크스를, 독재자 나폴레옹은 스탈린을, 나폴레옹에게 축출당하는 스노볼은 트로츠키를 상징한다.<br>
+              이야기 속에 등장하는 '동물 학살'과 '외양간 전투' 역시 각기 스탈린 시대의 대숙청과 연합군 침공 등으로 연결된다.<br> <br>
+              우화라는 가면을 쓰고 당대 사회를 풍자한 씁쓸한
+            </p>
+            <a href="https://search.shopping.naver.com/book/catalog/32438186724?cat_id=50005754&frm=PBOKMOD&query=%EB%8F%99%EB%AC%BC%EB%86%8D%EC%9E%A5+%EB%AF%BC%EC%9D%8C%EC%82%AC&NaPm=ct%3Dmx4dxwqw%7Cci%3Dc35064bf72c421a22137ac1ff81045e139a6c810%7Ctr%3Dboknx%7Csn%3D95694%7Chk%3D03eecc51ac69f47c3a39d415464f47167096a077" target="_blank" class="detail-link">책사러 바로가기</a>
+          </div>
+        </article>
+
+        <!-- [책 3 내용] -->
+        <article id="book3" class="book-content">
+          <img src="classical_literature_3.jpg" alt="세 번째 책 표지" class="book-cover">
+          <div class="book-details">
+            <span class="chapter-label">BOOK 03 · 최근 읽은 책</span>
+            <h2>파리 대왕</h2>
+            <h3>윌리엄 골딩 / 박지은</h3>
+            <p class="book-summary">
+                    무인도에서 벌어지는 소년들의 삶과 죽음!<br>
+              핵전쟁이 벌어진 위기상황에서 한떼의 영국 소년들이 후송되던 중 무인도에 불시착한다.<br>
+              어른도 없고 규칙, 법, 관습도 없는 무법지대에서 소년들은 살아남기 위해 움직인다. 다만 생존이 육체적 생존만을 의미하지는 않는다.<br>
+              생존을 위한 논의에서 의견이 갈리고 언성이 커진다. 결국 소년들은 랠프 파와 잭 파로 나뉘어 활동한다. 처음은 역할 분배에 가까웠지만 지도자가 생기고 파벌이 생기며 두 파는 서로를 배척하고 증오하게 된다.<br> <br>
+              이성의 세계에서 벗어난 광기의 세계, 어른의 세계에서 벗어난 아이의 세계, 문명에 얽매이지 않는 야만. 이 모든 것이 무인도에서 일어난다.<br>
+              무인도에서 벌어지는 소년들의 삶과 죽음, 투쟁을 그린 작품으로 인간 본성의 결함에서 사회결합의 근원을 나타낸 소설.
+            </p>
+            <a href="https://search.shopping.naver.com/book/catalog/32463599839?cat_id=50005754&frm=PBOKPRO&query=%ED%8C%8C%EB%A6%AC%EB%8C%80%EC%99%95+%EB%AF%BC%EC%9D%8C%EC%82%AC&NaPm=ct%3Dmx4e3wso%7Cci%3De040b6a1370cb47ff7f93bb8eb420384c18a3232%7Ctr%3Dboknx%7Csn%3D95694%7Chk%3Db613a522eb5b9162ffa3292c1d7fe6375a84ed41" target="_blank" class="detail-link">책사러 바로가기</a>
+          </div>
+        </article>
+
+      </section>
+    </main>
+
+    <!-- 4. 하단 푸터 -->
+    <footer class="main-footer">
+      <p>오픈소스개발과활용 · 미니 홈페이지 프로젝트</p>
+    </footer>
+  </div>
+
+  <!-- 책 클릭 시 해당 책 내용을 보여주는 간단한 동작 스크립트 -->
+  <script>
+    const books = document.querySelectorAll('.book-spine');
+    const contents = document.querySelectorAll('.book-content');
+
+    books.forEach((book) => {
+      book.addEventListener('click', () => {
+        // 1. 모든 책등과 내용에서 active(활성화) 표시 제거
+        books.forEach((b) => b.classList.remove('active'));
+        contents.forEach((c) => c.classList.remove('active'));
+
+        // 2. 방금 클릭한 책등 강조
+        book.classList.add('active');
+
+        // 3. 클릭한 책의 data-book 값과 같은 id를 가진 내용 표시
+        const targetId = book.getAttribute('data-book');
+        document.getElementById(targetId).classList.add('active');
+      });
+    });
+  </script>
+
+</body>
+</html>

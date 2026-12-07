@@ -1,0 +1,149 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <!-- 브라우저 탭에 표시될 제목 -->
+  <title>우리의 작은 서재 | 미니 홈페이지</title>
+  <!-- 같은 폴더에 있는 style.css와 연결 -->
+  <link rel="stylesheet" href="style.css">
+</head>
+<body class="theme-korean">
+
+  <div class="container">
+    <!-- 1. 상단 헤더 영역 -->
+    <header class="main-header">
+      <h1>우리의 작은 서재</h1>
+      <p>책장에 꽂힌 책을 클릭하면 그 안에 담긴 이야기가 펼쳐집니다.</p>
+    </header>
+
+    <!-- 2. 책장(Bookshelf) 영역: 책등을 클릭하면 아래 내용이 바뀝니다 -->
+    <main class="library-area">
+      <section class="bookshelf-wrapper" aria-label="책장 선반">
+        <div class="bookshelf">
+          
+          <!-- [책 1] data-book="book1" 속성이 아래 내용 박스와 연결됩니다 -->
+          <button type="button" class="book-spine active" data-book="book1" style="--book-color: #7c3f2c;">
+            <span class="book-tag">01</span>
+            <span class="book-spine-title">날개</span>
+            <span class="book-spine-author">이상</span>
+          </button>
+
+          <!-- [책 2] -->
+          <button type="button" class="book-spine" data-book="book2" style="--book-color: #2f5249;">
+            <span class="book-tag">02</span>
+            <span class="book-spine-title">광장</span>
+            <span class="book-spine-author">최인훈</span>
+          </button>
+
+          <!-- [책 3] -->
+          <button type="button" class="book-spine" data-book="book3" style="--book-color: #364563;">
+            <span class="book-tag">03</span>
+            <span class="book-spine-title">태평천하</span>
+            <span class="book-spine-author">채만식</span>
+          </button>
+
+          <!-- 팀원이 4명이라면 위 <button> 블록을 복사해서 data-book="book4"로 하나 더 추가하세요! -->
+        </div>
+        <!-- 나무 책장 선반 받침대 -->
+        <div class="shelf-plank"></div>
+      </section>
+
+      <!-- 3. 선택한 책의 상세 내용이 나오는 영역 -->
+      <section class="book-reader" aria-live="polite">
+        
+        <!-- [책 1 내용] 처음 화면에 기본으로 보이도록 active 클래스가 붙어 있습니다 -->
+        <article id="book1" class="book-content active">
+          <!-- 책 표지 이미지: 폴더 내 실제 이미지 파일명(jpg, png 등)으로 수정하세요 -->
+          <img src="Korean_fiction_1.jpg" alt="첫 번째 책 표지" class="book-cover">
+          <div class="book-details">
+            <span class="chapter-label">BOOK 01 · 추천 도서</span>
+            <h2>날개</h2>
+            <h3>이상 / 박지은</h3>
+            <p class="book-summary">
+             "박제가 되어버린 천재를 아시오?"<br> <br>
+              아내는 나를 방에 두고 일을 나간다. 나는 작은 방에서 아내가 돌아올 때까지 기다린다. '나'는 33번지 어두운 방에 거의 모든 시간을 거주한다. 아내는 햇살 잘 드는 방에서 손님을 받고, '나'는 그 돈을 받아서 살아간다.<br>
+              그러한 일상이 반복되던 중 거리에 나갔다가 비를 맞고 돌아온 날, '나'는 아내가 주는 약을 삼켰다. 작은 아스피린이 목을 타고 넘어간다. 그것이 수면제, 아달린임을 알게 되는 것은 이후의 이야기이다.<br>
+              그러던 어느날 아내가 허락한 시간보다 일찍 집에 들어온 날, '나'는 아내의 '일'을 목격한다.<br>
+              그 순간 도망쳤다. 흐느적거리는 거리를 유영하며 발걸음을 타고 미쓰코스 백화점의 옥상에 올라섰다.<br>
+              스물여섯 해를 회고하다가 정오의 사이렌이 울렸다. 갑자기 겨드랑이가 가렵다. 그것은 내 인공의 날개가 돋았던 자국이다. 오늘은 없는 이 날개. 그리고 입을 열었다.<br>
+              "날개야 다시 돋아라."<br>
+              "날자.날자.날자."<br>
+              "한번만 더 날자꾸나."<br>
+              "한번만 더 날아 보자꾸나."
+              작은 방에 머무는 천재가 날개를 떠올리기 까지.
+            </p>
+            <!-- 필요하면 외부 링크(서점, 영상 등)를 연결하고, 필요 없으면 지워도 됩니다 -->
+            <a href="https://search.shopping.naver.com/book/catalog/60643275313?cat_id=50010002&frm=PBOKPRO&query=%EB%82%A0%EA%B0%9C+%EC%9D%B4%EC%83%81&NaPm=ct%3Dmx4fikvc%7Cci%3D33b6489249048d06ee8f423c3e8e4850e73b8415%7Ctr%3Dboknx%7Csn%3D95694%7Chk%3Df25719152f8822e618dfc6fb0eef98eb9e253ad9" target="_blank" class="detail-link">책사러 바로가기</a>
+          </div>
+        </article>
+
+        <!-- [책 2 내용] -->
+        <article id="book2" class="book-content">
+          <img src="Korean_fiction_2.jpg" alt="두 번째 책 표지" class="book-cover">
+          <div class="book-details">
+            <span class="chapter-label">BOOK 02 · 인생 책</span>
+            <h2>광</h2>
+            <h3>최인훈 / 박지은</h3>
+            <p class="book-summary">
+               자유주의와 공산주의, 그 어디에도 낙원은 있는가.<br><br>
+              해방 이후 남한에 사는 대학생 이명준은 삶과 사회의 의미를 고민하게 된다. 남한의 모습은 '밀실'이다. 밀실은 있지만 진정한 광장이 없는 이곳은 개인의 사생활이 존재하나 사람들이 자유롭고 정직하게 만나는 공동의 공간이 부재한다.<br>
+              사회에 대한 실망과 번민 끝에 명준은 다른 삶을 기대하며 북한으로 넘어간다. 그러나 북한에도 광장은 없었다. 혁명과 인민을 위한 구호는 넘치나 개인이 존재하지 않는다. 이곳에는 혁명가가 없고 경직된 질서와 형식적인 태도가 존재했다.<br>
+              6.25전쟁이 끝나갈 무렵, 포로가 된 명준에게는 다시 한번 선택지가 주어진다. 양쪽의 설득에도 명준은 중립국을 고수하고 결국 중립국으로 가는 배를 탄다.<br>
+              항해 중 명준은 배를 따라오는 갈매기 둘, 마치 지금은 없는 사랑했던 연인과 태어나지 못한 딸을 연상시키는 갈매기가 자신을 부르는 것을 느낀다. 그러자 바다의 모습이 사랑했던 존재들이 자유롭게 머물 수 있는 공간, 현실에 부재한 광장으로 보이기 시작한다.<br>
+              바다가 곧 그의 광장이 되었다.
+            </p>
+            <a href="https://smartstore.naver.com/ypbooks/products/11590449081?NaPm=ct%3Dmx4ripyw%7Cci%3D0b8e8a0ced5790e817cc055ed8d262474dd9b7a3%7Ctr%3Dboksl%7Csn%3D3533618%7Chk%3Dd3b2db67d3813fd516daf6ff389e97cc8c3d4284" target="_blank" class="detail-link">책사러 바로가기</a>
+          </div>
+        </article>
+
+        <!-- [책 3 내용] -->
+        <article id="book3" class="book-content">
+          <img src="Korean_fiction_3.jpg" alt="세 번째 책 표지" class="book-cover">
+          <div class="book-details">
+            <span class="chapter-label">BOOK 03 · 최근 읽은 책</span>
+            <h2>태평천하</h2>
+            <h3>채만식 / 박지은</h3>
+            <p class="book-summary">
+              "자, 부아라. 순사요, 정사요 우리 조선 놈들 보호해주니 '태평천하'라구 허는 것이여!"<br>
+              풍자 소설로 유명한 채만식의 작품. 일제 시대 대부호 '윤두섭'은 일제강점기에 만족하며 되려 일본인들을 칭송한다.<br>
+              인력거 꾼에게 횡포를 부리는건 기본이오, 많은 돈에도 불구하고 인색하며 베풀 줄 모르며, 조국을 위해 독립운동하는 이들은 미련하며 멍청하다고 힐난한다.<br>
+              그런 그에게는 손자 하나가 있었다. 재산을 탕진하는 손자에, 무능력한 아들, 밉기만 한 며느리, 눈에 들어차는 사람이 없는 윤 씨 집안에서 윤두섭은 손자 '윤종학'만이 경찰서장이 되어 제 기대를 빛내줄 것이라 믿는다.<br>
+              윤두섭은 총명하며 지식인인 손자에게 친일 행위로 쌓은 막대한 부를 물려주려 하지만 윤종학의 생각은 다른 듯 한데...
+            </p>
+            <a href="https://search.shopping.naver.com/book/catalog/34294470618?cat_id=50010002&frm=PBOKPRO&query=%ED%83%9C%ED%8F%89%EC%B2%9C%ED%95%98&NaPm=ct%3Dmx4rkxg0%7Cci%3D8e5cfc60cbb08d771b8c49005319d71bb3847102%7Ctr%3Dboknx%7Csn%3D95694%7Chk%3Dc4b79d8a44f096eae073460e5b739f4d79b59c28" target="_blank" class="detail-link">책사러 바로가기</a>
+          </div>
+        </article>
+
+      </section>
+    </main>
+
+    <!-- 4. 하단 푸터 -->
+    <footer class="main-footer">
+      <p>오픈소스개발과활용 · 미니 홈페이지 프로젝트</p>
+    </footer>
+  </div>
+
+  <!-- 책 클릭 시 해당 책 내용을 보여주는 간단한 동작 스크립트 -->
+  <script>
+    const books = document.querySelectorAll('.book-spine');
+    const contents = document.querySelectorAll('.book-content');
+
+    books.forEach((book) => {
+      book.addEventListener('click', () => {
+        // 1. 모든 책등과 내용에서 active(활성화) 표시 제거
+        books.forEach((b) => b.classList.remove('active'));
+        contents.forEach((c) => c.classList.remove('active'));
+
+        // 2. 방금 클릭한 책등 강조
+        book.classList.add('active');
+
+        // 3. 클릭한 책의 data-book 값과 같은 id를 가진 내용 표시
+        const targetId = book.getAttribute('data-book');
+        document.getElementById(targetId).classList.add('active');
+      });
+    });
+  </script>
+
+</body>
+</html>
